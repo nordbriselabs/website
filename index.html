@@ -5,144 +5,184 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>nordbriselabs – nützliche Apps, offen gebaut</title>
   <meta name="description" content="nordbriselabs ist ein kleines, nicht-kommerzielles Projekt. Wir bauen nützliche Apps und Werkzeuge für den Alltag – offen auf GitHub, ohne Werbung und ohne Tracking.">
-  <meta name="theme-color" content="#071A2E">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/logo/app-icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <div class="progress" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="./" aria-label="nordbriselabs – Startseite">
-        <img src="assets/logo/app-icon.svg" alt="" width="34" height="34">
+        <img src="assets/logo/mark-color.svg" alt="" width="32" height="32">
         <span>nordbrise<span class="labs">labs</span></span>
       </a>
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="#projekte">Projekte</a>
         <a href="#grundsaetze">Wie wir arbeiten</a>
         <a href="#kontakt">Kontakt</a>
-        <a class="nav-cta" href="https://github.com/nordbriselabs">GitHub ↗</a>
+        <a href="https://github.com/nordbriselabs">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main id="inhalt">
     <div class="hero">
-      <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="wrap hero-grid">
-        <div>
-          <a class="pill" href="#projekte"><span class="dot" aria-hidden="true"></span>Heimro ist in Entwicklung</a>
-          <h1>Software mit <span class="grad">Rückenwind.</span></h1>
-          <p class="lead">
-            Wir sind ein kleines, <strong>nicht-kommerzielles</strong> Projekt. Wir bauen nützliche
-            Apps und Werkzeuge für den Alltag und machen das offen: Code, Pläne und Entscheidungen
-            liegen auf GitHub.
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#projekte">Projekte ansehen <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="https://github.com/nordbriselabs">Zu GitHub</a>
-          </div>
-        </div>
-
-        <div class="terminal" aria-hidden="true">
-          <div class="term-bar"><i></i><i></i><i></i><span>~/nordbriselabs</span></div>
-          <pre class="term-body"><span class="line"><span class="p">›</span> <span class="c">cat grundsaetze.txt</span></span><span class="line"><span class="ok">✓</span> offen gebaut</span><span class="line"><span class="ok">✓</span> nicht-kommerziell</span><span class="line"><span class="ok">✓</span> offline zuerst</span><span class="line"><span class="ok">✓</span> kein tracking, keine cookies</span><span class="line"><span class="ok">✓</span> deine daten bleiben bei dir</span><span class="line"><span class="p">›</span> <span class="c">git log --oneline heimro | head -1</span></span><span class="line">a1f3c9e wand fotografiert, leitung eingezeichnet <span class="cursor"></span></span></pre>
+      <svg class="wind" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40 210 C200 150 420 270 700 210 S1180 140 1480 220"/>
+        <path d="M-40 330 C260 280 520 390 820 320 S1260 270 1480 340"/>
+        <path d="M-40 520 C220 470 480 580 760 520 S1220 450 1480 530"/>
+        <path d="M-40 620 C300 580 560 680 880 610 S1300 560 1480 640"/>
+        <path d="M-40 110 C240 70 500 160 780 100 S1240 50 1480 120"/>
+      </svg>
+      <div class="wrap hero-inner">
+        <p class="eyebrow">› ~/nordbriselabs</p>
+        <h1><span class="w"><span style="--i:0">Software</span></span> <span class="w"><span style="--i:1">mit</span></span> <span class="soft"><span class="w"><span style="--i:2">Rückenwind.</span></span></span></h1>
+        <p class="lead">
+          Wir sind ein kleines, nicht-kommerzielles Projekt. Wir bauen nützliche Apps und
+          Werkzeuge für den Alltag und machen das offen: Code, Pläne und Entscheidungen liegen
+          auf GitHub.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projekte">Projekte ansehen <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/nordbriselabs">Zu GitHub</a>
         </div>
       </div>
-
-      <div class="waves" aria-hidden="true">
-        <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 50 C180 20 360 20 540 50 S900 80 1080 50 S1260 20 1440 50 V90 H0Z M1440 50 C1620 20 1800 20 1980 50 S2340 80 2520 50 S2700 20 2880 50 V90 H1440Z" fill="rgba(19,138,134,0.18)"/></svg>
-        <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 60 C240 35 480 85 720 60 S1200 35 1440 60 V90 H0Z M1440 60 C1680 35 1920 85 2160 60 S2640 35 2880 60 V90 H1440Z" fill="rgba(95,211,201,0.1)"/></svg>
-      </div>
+      <span class="scroll-hint" aria-hidden="true"></span>
     </div>
 
-    <div class="ticker" aria-hidden="true">
-      <ul>
-        <li>offen gebaut</li><li>kein tracking</li><li>offline zuerst</li><li>ohne werbung</li><li>ohne konto</li><li>deutsch zuerst</li><li>mit ki-agents gebaut</li>
-        <li>offen gebaut</li><li>kein tracking</li><li>offline zuerst</li><li>ohne werbung</li><li>ohne konto</li><li>deutsch zuerst</li><li>mit ki-agents gebaut</li>
-      </ul>
+    <div class="statement">
+      <div class="wrap">
+        <p><span class="t">Wir</span> <span class="t">bauen</span> <span class="t k">nützliche</span> <span class="t k">Apps</span> <span class="t">für</span> <span class="t">den</span> <span class="t">Alltag.</span> <span class="t k">Offen</span> <span class="t">auf</span> <span class="t">GitHub,</span> <span class="t">ohne</span> <span class="t">Werbung,</span> <span class="t">ohne</span> <span class="t">Tracking.</span> <span class="t k">Deine</span> <span class="t k">Daten</span> <span class="t k">bleiben</span> <span class="t k">bei</span> <span class="t k">dir.</span></p>
+      </div>
     </div>
 
     <section id="projekte">
       <div class="wrap">
-        <p class="label">› projekte</p>
-        <h2>Woran wir gerade bauen</h2>
-        <p class="intro">Im Moment ist es ein Projekt. Jedes Projekt nennt im eigenen Repo seine Lizenz.</p>
+        <p class="label reveal">› projekte</p>
+        <h2 class="reveal">Woran wir gerade bauen</h2>
+        <p class="intro reveal">Im Moment ist es ein Projekt. Jedes Projekt nennt im eigenen Repo seine Lizenz.</p>
 
-        <article class="project reveal">
-          <div>
-            <span class="badge">in Entwicklung</span>
-            <h3>Heimro</h3>
-            <p>
-              Die digitale Hausakte fürs Smartphone. Fotografier eine Wand, bevor der Putz drauf
-              ist, und zeichne ein, wo Leitungen verlaufen. Farben, Materialien, Rechnungen und
-              Garantien legst du pro Raum ab. Wenn du später bohrst, nachkaufst oder verkaufst,
-              findest du alles wieder.
-            </p>
-            <ul class="features">
-              <li>Kostenlos, ohne Bezahlstufe</li>
-              <li>Ohne Konto und ohne Server</li>
-              <li>Deine Daten bleiben auf deinem Gerät</li>
-              <li>Funktioniert offline, auch im Keller</li>
-              <li>Hausakte als PDF exportieren</li>
-            </ul>
-            <p>Heimro ist noch nicht im App Store und nicht bei Google Play.</p>
-            <p class="meta">Source-available · PolyForm Noncommercial 1.0.0</p>
-            <a class="btn btn-ghost" href="https://github.com/nordbriselabs/heimro">Heimro auf GitHub ansehen <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-
-          <div class="phone" aria-hidden="true">
-            <div class="screen">
-              <div class="notch"></div>
-              <div class="app-head"><small>Erdgeschoss ›</small><b>Badezimmer</b></div>
-              <div class="wall"><i></i><i></i><i></i><em>Wand Nord</em></div>
-              <ul>
-                <li>Wasserleitung <span>kalt</span></li>
-                <li>Stromkabel <span>NYM 3×1,5</span></li>
-                <li>Fliesen <span>Rechnung.pdf</span></li>
-                <li>Wandfarbe <span>RAL 9010</span></li>
-              </ul>
+        <div class="story-grid">
+          <div class="story-visual" aria-hidden="true">
+            <div class="phone">
+              <div class="screen">
+                <div class="notch"></div>
+                <div class="layer l1">
+                  <small>Erdgeschoss › Badezimmer</small>
+                  <b>Wand Nord</b>
+                  <div class="photo"></div>
+                  <span class="shutter"></span>
+                </div>
+                <div class="layer l2">
+                  <small>Erdgeschoss › Badezimmer</small>
+                  <b>Wand Nord</b>
+                  <div class="photo">
+                    <svg viewBox="0 0 100 160" preserveAspectRatio="none">
+                      <path class="pipe" pathLength="1" d="M28 0 V110 H76"/>
+                      <path class="cable" pathLength="1" d="M76 160 V60 H52 V20"/>
+                    </svg>
+                    <span class="pin" style="left:30%;top:60%">Wasser</span>
+                    <span class="pin" style="left:46%;top:24%">Strom</span>
+                  </div>
+                  <div class="chips"><i>Leitung</i><i>Kabel</i><i>Maße</i></div>
+                </div>
+                <div class="layer l3">
+                  <small>Erdgeschoss ›</small>
+                  <b>Badezimmer</b>
+                  <ul>
+                    <li>Wand Nord <span>2 Leitungen</span></li>
+                    <li>Wandfarbe <span>RAL 9010</span></li>
+                    <li>Fliesen <span>Rechnung.pdf</span></li>
+                    <li>Armatur <span>Garantie</span></li>
+                  </ul>
+                  <div class="chips"><i>offline</i><i>ohne Konto</i><i>PDF-Export</i></div>
+                </div>
+              </div>
             </div>
           </div>
-        </article>
+
+          <div class="story-steps">
+            <div class="project-head reveal">
+              <span class="badge">in Entwicklung</span>
+              <h3>Heimro</h3>
+              <p>
+                Die digitale Hausakte fürs Smartphone. Heimro ist noch nicht im App Store und
+                nicht bei Google Play.
+              </p>
+            </div>
+            <div class="step s1">
+              <p class="n">Schritt 1</p>
+              <h3>Fotografier die Wand, bevor der Putz drauf ist.</h3>
+              <p>Später sieht niemand mehr hinein. Das Foto schon.</p>
+            </div>
+            <div class="step s2">
+              <p class="n">Schritt 2</p>
+              <h3>Zeichne ein, wo die Leitungen verlaufen.</h3>
+              <p>Wasser, Strom, alles direkt auf dem Foto. Wenn du später bohrst, weißt du, wo nicht.</p>
+            </div>
+            <div class="step s3">
+              <p class="n">Schritt 3</p>
+              <h3>Leg alles pro Raum ab.</h3>
+              <p>Farben, Materialien, Rechnungen und Garantien. Wenn du nachkaufst oder verkaufst, findest du alles wieder.</p>
+            </div>
+            <div class="project-foot reveal">
+              <ul class="features">
+                <li>Kostenlos, ohne Bezahlstufe</li>
+                <li>Ohne Konto und ohne Server</li>
+                <li>Deine Daten bleiben auf deinem Gerät</li>
+                <li>Funktioniert offline, auch im Keller</li>
+                <li>Hausakte als PDF exportieren</li>
+              </ul>
+              <p class="meta">Source-available · PolyForm Noncommercial 1.0.0</p>
+              <a class="btn btn-primary" href="https://github.com/nordbriselabs/heimro">Heimro auf GitHub ansehen <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="grundsaetze">
+    <div class="drift" aria-hidden="true">
+      <p>offen gebaut <span>~</span> kein Tracking <span>~</span> offline zuerst <span>~</span> ohne Werbung <span>~</span></p>
+      <p class="r">ohne Konto <span>~</span> deutsch zuerst <span>~</span> mit KI-Agents gebaut <span>~</span></p>
+    </div>
+
+    <section id="grundsaetze" class="principles">
       <div class="wrap">
-        <p class="label">› grundsaetze</p>
-        <h2>Wie wir arbeiten</h2>
-        <p class="intro">Ein paar Regeln, an die wir uns bei jedem Projekt halten.</p>
-        <div class="bento">
-          <div class="card feature reveal">
-            <span class="num" aria-hidden="true">01</span>
+        <p class="label reveal">› grundsaetze</p>
+        <h2 class="reveal">Wie wir arbeiten</h2>
+        <p class="intro reveal">Ein paar Regeln, an die wir uns bei jedem Projekt halten.</p>
+        <div class="grid">
+          <div class="card reveal">
+            <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 15 C10 3 19 3 25 12 C31 21 39 21 45 9"/></svg>
             <h3>Offen gebaut</h3>
             <p>Code, Pläne und Entscheidungen sind öffentlich. Wir zeigen auch, was nicht geklappt hat.</p>
           </div>
           <div class="card reveal">
-            <span class="num" aria-hidden="true">02</span>
+            <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 15 C10 3 19 3 25 12 C31 21 39 21 45 9"/></svg>
             <h3>Nicht-kommerziell</h3>
             <p>Keine Bezahlstufen, keine Werbung, keine Umsatzziele.</p>
           </div>
           <div class="card reveal">
-            <span class="num" aria-hidden="true">03</span>
+            <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 15 C10 3 19 3 25 12 C31 21 39 21 45 9"/></svg>
             <h3>Deine Daten bleiben bei dir</h3>
             <p>Kein Konto und keine Server, wo es ohne geht. Offline zuerst.</p>
           </div>
           <div class="card reveal">
-            <span class="num" aria-hidden="true">04</span>
+            <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 15 C10 3 19 3 25 12 C31 21 39 21 45 9"/></svg>
             <h3>Kein Tracking</h3>
             <p>Weder in den Apps noch auf dieser Seite. Hier gibt es keine Cookies und keine Analyse.</p>
           </div>
           <div class="card reveal">
-            <span class="num" aria-hidden="true">05</span>
+            <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 15 C10 3 19 3 25 12 C31 21 39 21 45 9"/></svg>
             <h3>Mit KI-Agents gebaut</h3>
             <p>Die Projekte entstehen mit einem Team aus KI-Agents. Ein Mensch entscheidet und prüft.</p>
           </div>
           <div class="card reveal">
-            <span class="num" aria-hidden="true">06</span>
+            <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 15 C10 3 19 3 25 12 C31 21 39 21 45 9"/></svg>
             <h3>Deutsch zuerst</h3>
             <p>Verständlich, ohne Fachjargon. Fachbegriffe erklären wir.</p>
           </div>
@@ -152,16 +192,18 @@
 
     <section id="kontakt" class="contact">
       <div class="wrap">
-        <div class="box reveal">
-          <p class="label">› kontakt</p>
-          <h2>Schreib uns</h2>
-          <p>
-            Du hast eine Frage, eine Idee oder hast einen Fehler gefunden? Fehler und Wünsche
-            kannst du direkt als Issue im jeweiligen Repo melden. Für alles andere gibt es eine Mail.
-          </p>
-          <a class="mail" href="mailto:info@nordbriselabs.de">info<span>@</span>nordbriselabs.de</a>
-        </div>
+        <p class="label reveal">› kontakt</p>
+        <h2 class="reveal">Schreib uns.</h2>
+        <p class="reveal">
+          Du hast eine Frage, eine Idee oder hast einen Fehler gefunden? Fehler und Wünsche
+          kannst du direkt als Issue im jeweiligen Repo melden. Für alles andere gibt es eine Mail.
+        </p>
+        <a class="mail reveal" href="mailto:info@nordbriselabs.de">info@nordbriselabs.de</a>
       </div>
+      <svg class="contact-wave" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 50 C100 10 200 10 300 50 S500 90 600 50 S800 10 900 50 S1100 90 1200 50 S1400 10 1500 50 S1700 90 1800 50"/>
+        <path d="M0 60 C120 30 240 30 360 60 S600 90 720 60 S960 30 1080 60 S1320 90 1440 60 S1680 30 1800 60"/>
+      </svg>
     </section>
   </main>
 
