@@ -24,6 +24,10 @@ Dann <http://localhost:8000> öffnen.
 
 Settings › Pages › Source: „Deploy from a branch“, Branch `main`, Ordner `/ (root)`.
 
+Nach jeder Änderung an `assets/style.css` die Versionsnummer `?v=…` im
+Stylesheet-Link aller vier HTML-Seiten um eins erhöhen. Sonst zeigen Browser mit
+zwischengespeicherter Datei die neue Seite mit der alten Gestaltung.
+
 ## Lizenzen
 
 - Texte und Code dieser Seite: © nordbriselabs. Name und Logo sind nicht frei verwendbar
