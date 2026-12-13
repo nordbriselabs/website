@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>nordbriselabs – nützliche Apps, offen gebaut</title>
   <meta name="description" content="nordbriselabs ist ein kleines, nicht-kommerzielles Projekt. Wir bauen nützliche Apps und Werkzeuge für den Alltag – offen auf GitHub, ohne Werbung und ohne Tracking.">
-  <meta name="theme-color" content="#0E2A47">
+  <meta name="theme-color" content="#071A2E">
   <link rel="icon" href="assets/logo/app-icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
@@ -16,32 +16,53 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="./" aria-label="nordbriselabs – Startseite">
-        <img src="assets/logo/mark-color.svg" alt="" width="32" height="32">
+        <img src="assets/logo/app-icon.svg" alt="" width="34" height="34">
         <span>nordbrise<span class="labs">labs</span></span>
       </a>
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="#projekte">Projekte</a>
         <a href="#grundsaetze">Wie wir arbeiten</a>
         <a href="#kontakt">Kontakt</a>
+        <a class="nav-cta" href="https://github.com/nordbriselabs">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
   <main id="inhalt">
     <div class="hero">
-      <div class="wrap">
-        <p class="prompt" aria-hidden="true">› ~/nordbriselabs</p>
-        <h1>Software mit <span class="accent">Rückenwind.</span></h1>
-        <p class="lead">
-          Wir sind ein kleines, nicht-kommerzielles Projekt. Wir bauen nützliche Apps und
-          Werkzeuge für den Alltag und machen das offen: Code, Pläne und Entscheidungen liegen
-          auf GitHub.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#projekte">Projekte ansehen</a>
-          <a class="btn btn-ghost" href="https://github.com/nordbriselabs">Zu GitHub</a>
+      <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="wrap hero-grid">
+        <div>
+          <a class="pill" href="#projekte"><span class="dot" aria-hidden="true"></span>Heimro ist in Entwicklung</a>
+          <h1>Software mit <span class="grad">Rückenwind.</span></h1>
+          <p class="lead">
+            Wir sind ein kleines, <strong>nicht-kommerzielles</strong> Projekt. Wir bauen nützliche
+            Apps und Werkzeuge für den Alltag und machen das offen: Code, Pläne und Entscheidungen
+            liegen auf GitHub.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projekte">Projekte ansehen <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="https://github.com/nordbriselabs">Zu GitHub</a>
+          </div>
+        </div>
+
+        <div class="terminal" aria-hidden="true">
+          <div class="term-bar"><i></i><i></i><i></i><span>~/nordbriselabs</span></div>
+          <pre class="term-body"><span class="line"><span class="p">›</span> <span class="c">cat grundsaetze.txt</span></span><span class="line"><span class="ok">✓</span> offen gebaut</span><span class="line"><span class="ok">✓</span> nicht-kommerziell</span><span class="line"><span class="ok">✓</span> offline zuerst</span><span class="line"><span class="ok">✓</span> kein tracking, keine cookies</span><span class="line"><span class="ok">✓</span> deine daten bleiben bei dir</span><span class="line"><span class="p">›</span> <span class="c">git log --oneline heimro | head -1</span></span><span class="line">a1f3c9e wand fotografiert, leitung eingezeichnet <span class="cursor"></span></span></pre>
         </div>
       </div>
+
+      <div class="waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 50 C180 20 360 20 540 50 S900 80 1080 50 S1260 20 1440 50 V90 H0Z M1440 50 C1620 20 1800 20 1980 50 S2340 80 2520 50 S2700 20 2880 50 V90 H1440Z" fill="rgba(19,138,134,0.18)"/></svg>
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 60 C240 35 480 85 720 60 S1200 35 1440 60 V90 H0Z M1440 60 C1680 35 1920 85 2160 60 S2640 35 2880 60 V90 H1440Z" fill="rgba(95,211,201,0.1)"/></svg>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <ul>
+        <li>offen gebaut</li><li>kein tracking</li><li>offline zuerst</li><li>ohne werbung</li><li>ohne konto</li><li>deutsch zuerst</li><li>mit ki-agents gebaut</li>
+        <li>offen gebaut</li><li>kein tracking</li><li>offline zuerst</li><li>ohne werbung</li><li>ohne konto</li><li>deutsch zuerst</li><li>mit ki-agents gebaut</li>
+      </ul>
     </div>
 
     <section id="projekte">
@@ -50,7 +71,7 @@
         <h2>Woran wir gerade bauen</h2>
         <p class="intro">Im Moment ist es ein Projekt. Jedes Projekt nennt im eigenen Repo seine Lizenz.</p>
 
-        <article class="project">
+        <article class="project reveal">
           <div>
             <span class="badge">in Entwicklung</span>
             <h3>Heimro</h3>
@@ -60,56 +81,68 @@
               Garantien legst du pro Raum ab. Wenn du später bohrst, nachkaufst oder verkaufst,
               findest du alles wieder.
             </p>
-            <p>
-              Heimro ist noch nicht im App Store und nicht bei Google Play.
-            </p>
+            <ul class="features">
+              <li>Kostenlos, ohne Bezahlstufe</li>
+              <li>Ohne Konto und ohne Server</li>
+              <li>Deine Daten bleiben auf deinem Gerät</li>
+              <li>Funktioniert offline, auch im Keller</li>
+              <li>Hausakte als PDF exportieren</li>
+            </ul>
+            <p>Heimro ist noch nicht im App Store und nicht bei Google Play.</p>
             <p class="meta">Source-available · PolyForm Noncommercial 1.0.0</p>
-            <p><a href="https://github.com/nordbriselabs/heimro">Heimro auf GitHub ansehen</a></p>
+            <a class="btn btn-ghost" href="https://github.com/nordbriselabs/heimro">Heimro auf GitHub ansehen <span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <ul>
-            <li>Kostenlos, ohne Bezahlstufe</li>
-            <li>Ohne Konto und ohne Server</li>
-            <li>Deine Daten bleiben auf deinem Gerät</li>
-            <li>Funktioniert offline, auch im Keller</li>
-            <li>Hausakte als PDF exportieren</li>
-          </ul>
+
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="notch"></div>
+              <div class="app-head"><small>Erdgeschoss ›</small><b>Badezimmer</b></div>
+              <div class="wall"><i></i><i></i><i></i><em>Wand Nord</em></div>
+              <ul>
+                <li>Wasserleitung <span>kalt</span></li>
+                <li>Stromkabel <span>NYM 3×1,5</span></li>
+                <li>Fliesen <span>Rechnung.pdf</span></li>
+                <li>Wandfarbe <span>RAL 9010</span></li>
+              </ul>
+            </div>
+          </div>
         </article>
       </div>
     </section>
 
-    <section id="grundsaetze" class="principles">
+    <section id="grundsaetze">
       <div class="wrap">
         <p class="label">› grundsaetze</p>
         <h2>Wie wir arbeiten</h2>
         <p class="intro">Ein paar Regeln, an die wir uns bei jedem Projekt halten.</p>
-        <div class="grid">
-          <div class="card">
-            <span class="tilde" aria-hidden="true">~</span>
+        <div class="bento">
+          <div class="card feature reveal">
+            <span class="num" aria-hidden="true">01</span>
             <h3>Offen gebaut</h3>
             <p>Code, Pläne und Entscheidungen sind öffentlich. Wir zeigen auch, was nicht geklappt hat.</p>
           </div>
-          <div class="card">
-            <span class="tilde" aria-hidden="true">~</span>
+          <div class="card reveal">
+            <span class="num" aria-hidden="true">02</span>
             <h3>Nicht-kommerziell</h3>
             <p>Keine Bezahlstufen, keine Werbung, keine Umsatzziele.</p>
           </div>
-          <div class="card">
-            <span class="tilde" aria-hidden="true">~</span>
+          <div class="card reveal">
+            <span class="num" aria-hidden="true">03</span>
             <h3>Deine Daten bleiben bei dir</h3>
             <p>Kein Konto und keine Server, wo es ohne geht. Offline zuerst.</p>
           </div>
-          <div class="card">
-            <span class="tilde" aria-hidden="true">~</span>
+          <div class="card reveal">
+            <span class="num" aria-hidden="true">04</span>
             <h3>Kein Tracking</h3>
             <p>Weder in den Apps noch auf dieser Seite. Hier gibt es keine Cookies und keine Analyse.</p>
           </div>
-          <div class="card">
-            <span class="tilde" aria-hidden="true">~</span>
+          <div class="card reveal">
+            <span class="num" aria-hidden="true">05</span>
             <h3>Mit KI-Agents gebaut</h3>
             <p>Die Projekte entstehen mit einem Team aus KI-Agents. Ein Mensch entscheidet und prüft.</p>
           </div>
-          <div class="card">
-            <span class="tilde" aria-hidden="true">~</span>
+          <div class="card reveal">
+            <span class="num" aria-hidden="true">06</span>
             <h3>Deutsch zuerst</h3>
             <p>Verständlich, ohne Fachjargon. Fachbegriffe erklären wir.</p>
           </div>
@@ -119,14 +152,14 @@
 
     <section id="kontakt" class="contact">
       <div class="wrap">
-        <div class="box">
-          <p class="label" style="color: var(--nbl-gischt)">› kontakt</p>
+        <div class="box reveal">
+          <p class="label">› kontakt</p>
           <h2>Schreib uns</h2>
           <p>
             Du hast eine Frage, eine Idee oder hast einen Fehler gefunden? Fehler und Wünsche
             kannst du direkt als Issue im jeweiligen Repo melden. Für alles andere gibt es eine Mail.
           </p>
-          <p><a class="mail" href="mailto:hallo@nordbriselabs.de">hallo@nordbriselabs.de</a></p>
+          <a class="mail" href="mailto:hallo@nordbriselabs.de">hallo<span>@</span>nordbriselabs.de</a>
         </div>
       </div>
     </section>
@@ -134,7 +167,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>nordbriselabs</span>
+      <span>© nordbriselabs · gebaut ohne Cookies</span>
       <nav aria-label="Rechtliches">
         <a href="https://github.com/nordbriselabs">GitHub</a>
         <a href="impressum.html">Impressum</a>
