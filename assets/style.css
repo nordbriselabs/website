@@ -244,7 +244,7 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
 .intro { max-width: 36rem; color: var(--muted); margin: 0 0 3.5rem; }
 
 /* ── Heimro als Scroll-Geschichte ───────────────────────── */
-.story-grid { display: grid; gap: 3rem; timeline-scope: --s1, --s2, --s3; view-timeline-name: --story; }
+.story-grid { display: grid; gap: 3rem; timeline-scope: --s1, --s2, --s3, --s4; view-timeline-name: --story; }
 @media (min-width: 56rem) { .story-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
 
 .story-visual {
@@ -330,6 +330,7 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
 .step.s1 { view-timeline-name: --s1; }
 .step.s2 { view-timeline-name: --s2; }
 .step.s3 { view-timeline-name: --s3; }
+.step.s4 { view-timeline-name: --s4; }
 .step .n { font-family: var(--nbl-font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 0.75rem; }
 .step h3 { font-size: clamp(1.75rem, 3.5vw, 2.4rem); letter-spacing: -0.035em; line-height: 1.1; }
 .features { margin: 0 0 2rem; padding: 0; list-style: none; }
@@ -488,6 +489,7 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
   /* Handy wechselt den Bildschirm passend zum Schritt */
   .layer.l2 { animation: swap linear both; animation-timeline: --s2; animation-range: cover 32% cover 42%; }
   .layer.l3 { animation: swap linear both; animation-timeline: --s3; animation-range: cover 32% cover 42%; }
+  .layer.l4 { animation: swap linear both; animation-timeline: --s4; animation-range: cover 32% cover 42%; }
   @keyframes swap { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: none; } }
   .l2 .pipe, .l2 .cable { stroke-dashoffset: 1; animation: draw linear both; animation-timeline: --s2; animation-range: cover 38% cover 58%; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
@@ -508,5 +510,5 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .w > span { transform: none; }
-  .layer.l2, .layer.l3, .wl.w2, .wl.w3, .wl.w4 { display: none; }
+  .layer.l2, .layer.l3, .layer.l4, .wl.w2, .wl.w3, .wl.w4 { display: none; }
 }
