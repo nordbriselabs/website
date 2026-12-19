@@ -133,7 +133,17 @@ a:hover { color: var(--ink); }
 }
 .site-nav a:hover { color: var(--ink); }
 .site-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
-@media (max-width: 44rem) { .site-nav a:not(:last-child) { display: none; } }
+/* Handy: Navigation als eigene Zeile unter der Marke, bei Bedarf seitlich scrollbar */
+@media (max-width: 44rem) {
+  .site-header { padding-block: 0.75rem 0.5rem; }
+  .site-header .wrap { flex-wrap: wrap; row-gap: 0.35rem; }
+  .site-nav {
+    width: 100%; gap: 1rem; font-size: 0.9rem; white-space: nowrap;
+    overflow-x: auto; scrollbar-width: none; padding-block: 0.25rem 0.45rem;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  html { scroll-padding-top: 7rem; }
+}
 
 /* ── Hero ───────────────────────────────────────────────── */
 .hero { position: relative; overflow: hidden; min-height: min(90vh, 52rem); display: grid; align-items: center; }
@@ -333,6 +343,9 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
   .project-foot { position: relative; z-index: 3; background: var(--bg); padding-top: 2.5rem; box-shadow: 0 -2rem 2rem var(--bg); }
 }
 
+/* Handy: Kopfzeile ist zweizeilig, das Handy-Bild hält Abstand darunter */
+@media (max-width: 44rem) { .story-visual { top: 6.25rem; } }
+
 /* ── Open ClubManager: Desktop-Fenster ──────────────────── */
 .project-split { display: grid; gap: 3rem; align-items: center; margin-top: clamp(5rem, 12vw, 9rem); padding-top: clamp(4rem, 9vw, 6rem); border-top: 1px solid var(--line); }
 @media (min-width: 56rem) { .project-split { grid-template-columns: 1fr 1fr; gap: 5rem; } }
@@ -381,6 +394,12 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
 .card svg path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; transition: transform 0.8s var(--ease); }
 .card:hover svg path { transform: translateX(6px); }
 .card p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+/* ── Über mich ──────────────────────────────────────────── */
+.about .wrap { display: grid; gap: 1.5rem 5rem; }
+@media (min-width: 56rem) { .about .wrap { grid-template-columns: 1fr 1.4fr; } }
+.about-text p { color: var(--muted); max-width: 40rem; margin: 0 0 1.25rem; }
+.about-text .big { color: var(--ink); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.2; letter-spacing: -0.03em; font-weight: 500; }
 
 /* ── Kontakt ────────────────────────────────────────────── */
 .contact { text-align: center; position: relative; overflow: hidden; }

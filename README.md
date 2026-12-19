@@ -10,6 +10,9 @@ JavaScript, kein Tracking. Ausgeliefert über GitHub Pages.
 | `404.html` | Fehlerseite |
 | `assets/style.css` | Gestaltung (Farben und Schriften aus `nordbriselabs/corporate-identity`) |
 | `assets/logo/` | Bildmarke und App-Icon aus der Corporate Identity |
+| `assets/og-image.png` | Vorschaubild beim Teilen von Links (1200 × 630) |
+| `assets/apple-touch-icon.png` | Icon für den Homescreen auf iPhone und iPad |
+| `robots.txt`, `sitemap.xml` | Hinweise für Suchmaschinen |
 | `assets/fonts/` | Space Grotesk und JetBrains Mono, selbst gehostet |
 
 ## Lokal ansehen
