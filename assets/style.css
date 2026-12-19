@@ -347,16 +347,18 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
 @media (max-width: 44rem) { .story-visual { top: 6.25rem; } }
 
 /* ── Open ClubManager: Desktop-Fenster ──────────────────── */
-.project-split { display: grid; gap: 3rem; align-items: center; margin-top: clamp(5rem, 12vw, 9rem); padding-top: clamp(4rem, 9vw, 6rem); border-top: 1px solid var(--line); }
-@media (min-width: 56rem) { .project-split { grid-template-columns: 1fr 1fr; gap: 5rem; } }
-.project-text .project-head p { margin: 0 0 1rem; }
-.project-text .project-foot { margin-top: 2rem; }
-.desk-visual { position: relative; display: grid; place-items: center; }
-.desk-visual::before {
-  content: ''; position: absolute; width: min(30rem, 100%); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, var(--tint) 0%, transparent 70%);
-  animation: breathe 8s ease-in-out infinite;
+/* Zweite Scroll-Geschichte: Fenster links, Schritte rechts, eigene Timelines */
+.ocm-story {
+  timeline-scope: --o2, --o3, --o4; view-timeline-name: --ostory;
+  margin-top: clamp(5rem, 12vw, 9rem); padding-top: clamp(4rem, 9vw, 6rem); border-top: 1px solid var(--line);
 }
+@media (min-width: 56rem) { .ocm-story .story-visual { order: 0; } }
+.ocm-story .project-head p { margin: 0 0 1rem; }
+.step.o2 { view-timeline-name: --o2; }
+.step.o3 { view-timeline-name: --o3; }
+.step.o4 { view-timeline-name: --o4; }
+.win-stack { display: grid; }
+.win-stack > .wl { grid-area: 1 / 1; background: var(--nbl-nebel); }
 .window {
   position: relative; width: 100%; max-width: 34rem; border-radius: 0.9rem; overflow: hidden;
   background: var(--nbl-nebel); color: var(--nbl-tiefsee);
@@ -491,6 +493,12 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
   @keyframes draw { to { stroke-dashoffset: 0; } }
   .l2 .pin { animation: swap linear both; animation-timeline: --s2; animation-range: cover 50% cover 58%; }
 
+  /* Fenster wechselt den Bereich passend zum Schritt */
+  .wl.w2 { animation: swap linear both; animation-timeline: --o2; animation-range: cover 32% cover 42%; }
+  .wl.w3 { animation: swap linear both; animation-timeline: --o3; animation-range: cover 32% cover 42%; }
+  .wl.w4 { animation: swap linear both; animation-timeline: --o4; animation-range: cover 32% cover 42%; }
+  .ocm-story .window { animation: float 9s ease-in-out infinite, turn-in linear both; animation-timeline: auto, --ostory; animation-range: normal, entry 0% entry 100%; }
+
   .step { animation: step-focus linear both; animation-timeline: view(); }
   @keyframes step-focus { 0%, 100% { opacity: 0.25; } 35%, 65% { opacity: 1; } }
 }
@@ -500,5 +508,5 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .w > span { transform: none; }
-  .layer.l2, .layer.l3 { display: none; }
+  .layer.l2, .layer.l3, .wl.w2, .wl.w3, .wl.w4 { display: none; }
 }
