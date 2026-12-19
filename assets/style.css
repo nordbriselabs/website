@@ -133,7 +133,17 @@ a:hover { color: var(--ink); }
 }
 .site-nav a:hover { color: var(--ink); }
 .site-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
-@media (max-width: 44rem) { .site-nav a:not(:last-child) { display: none; } }
+/* Handy: Navigation als eigene Zeile unter der Marke, bei Bedarf seitlich scrollbar */
+@media (max-width: 44rem) {
+  .site-header { padding-block: 0.75rem 0.5rem; }
+  .site-header .wrap { flex-wrap: wrap; row-gap: 0.35rem; }
+  .site-nav {
+    width: 100%; gap: 1rem; font-size: 0.9rem; white-space: nowrap;
+    overflow-x: auto; scrollbar-width: none; padding-block: 0.25rem 0.45rem;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  html { scroll-padding-top: 7rem; }
+}
 
 /* ── Hero ───────────────────────────────────────────────── */
 .hero { position: relative; overflow: hidden; min-height: min(90vh, 52rem); display: grid; align-items: center; }
@@ -234,7 +244,7 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
 .intro { max-width: 36rem; color: var(--muted); margin: 0 0 3.5rem; }
 
 /* ── Heimro als Scroll-Geschichte ───────────────────────── */
-.story-grid { display: grid; gap: 3rem; timeline-scope: --s1, --s2, --s3; view-timeline-name: --story; }
+.story-grid { display: grid; gap: 3rem; timeline-scope: --s1, --s2, --s3, --s4; view-timeline-name: --story; }
 @media (min-width: 56rem) { .story-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
 
 .story-visual {
@@ -320,6 +330,7 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
 .step.s1 { view-timeline-name: --s1; }
 .step.s2 { view-timeline-name: --s2; }
 .step.s3 { view-timeline-name: --s3; }
+.step.s4 { view-timeline-name: --s4; }
 .step .n { font-family: var(--nbl-font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 0.75rem; }
 .step h3 { font-size: clamp(1.75rem, 3.5vw, 2.4rem); letter-spacing: -0.035em; line-height: 1.1; }
 .features { margin: 0 0 2rem; padding: 0; list-style: none; }
@@ -333,17 +344,22 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
   .project-foot { position: relative; z-index: 3; background: var(--bg); padding-top: 2.5rem; box-shadow: 0 -2rem 2rem var(--bg); }
 }
 
+/* Handy: Kopfzeile ist zweizeilig, das Handy-Bild hält Abstand darunter */
+@media (max-width: 44rem) { .story-visual { top: 6.25rem; } }
+
 /* ── Open ClubManager: Desktop-Fenster ──────────────────── */
-.project-split { display: grid; gap: 3rem; align-items: center; margin-top: clamp(5rem, 12vw, 9rem); padding-top: clamp(4rem, 9vw, 6rem); border-top: 1px solid var(--line); }
-@media (min-width: 56rem) { .project-split { grid-template-columns: 1fr 1fr; gap: 5rem; } }
-.project-text .project-head p { margin: 0 0 1rem; }
-.project-text .project-foot { margin-top: 2rem; }
-.desk-visual { position: relative; display: grid; place-items: center; }
-.desk-visual::before {
-  content: ''; position: absolute; width: min(30rem, 100%); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, var(--tint) 0%, transparent 70%);
-  animation: breathe 8s ease-in-out infinite;
+/* Zweite Scroll-Geschichte: Fenster links, Schritte rechts, eigene Timelines */
+.ocm-story {
+  timeline-scope: --o2, --o3, --o4; view-timeline-name: --ostory;
+  margin-top: clamp(5rem, 12vw, 9rem); padding-top: clamp(4rem, 9vw, 6rem); border-top: 1px solid var(--line);
 }
+@media (min-width: 56rem) { .ocm-story .story-visual { order: 0; } }
+.ocm-story .project-head p { margin: 0 0 1rem; }
+.step.o2 { view-timeline-name: --o2; }
+.step.o3 { view-timeline-name: --o3; }
+.step.o4 { view-timeline-name: --o4; }
+.win-stack { display: grid; }
+.win-stack > .wl { grid-area: 1 / 1; background: var(--nbl-nebel); }
 .window {
   position: relative; width: 100%; max-width: 34rem; border-radius: 0.9rem; overflow: hidden;
   background: var(--nbl-nebel); color: var(--nbl-tiefsee);
@@ -371,6 +387,21 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
 .rows em { font-style: normal; font-family: var(--nbl-font-mono); font-size: 0.85em; color: var(--muted); }
 .rows em.due { color: #8A5A00; }
 
+/* ── Open ClubManager: Funktionsumfang ──────────────────── */
+.ocm-more { margin-top: clamp(4rem, 9vw, 6rem); }
+.ocm-more > h3 { font-size: clamp(1.75rem, 3.5vw, 2.4rem); letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 1rem; }
+.modules { display: grid; gap: 1px; background: var(--line); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); border-radius: 1.5rem; overflow: hidden; }
+@media (min-width: 60rem) { .modules { grid-template-columns: repeat(5, 1fr); } }
+.module { background: var(--surface); padding: 1.5rem 1.4rem 1.75rem; transition: background 0.5s var(--ease); }
+.module:hover { background: var(--raised); }
+.module h4 { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.015em; margin: 0 0 0.5rem; }
+.module p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.fit { display: grid; gap: 1rem 5rem; margin-top: clamp(3rem, 7vw, 4.5rem); }
+@media (min-width: 56rem) { .fit { grid-template-columns: 1fr 1fr; } }
+.fit h4 { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+.fit .features { margin-bottom: 1rem; }
+.features.no li::before { content: '×'; color: var(--muted); }
+
 /* ── Grundsätze ─────────────────────────────────────────── */
 .principles { background: var(--surface); }
 .grid { display: grid; gap: 1px; background: var(--line); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); border-radius: 1.5rem; overflow: hidden; }
@@ -381,6 +412,12 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
 .card svg path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; transition: transform 0.8s var(--ease); }
 .card:hover svg path { transform: translateX(6px); }
 .card p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+/* ── Über mich ──────────────────────────────────────────── */
+.about .wrap { display: grid; gap: 1.5rem 5rem; }
+@media (min-width: 56rem) { .about .wrap { grid-template-columns: 1fr 1.4fr; } }
+.about-text p { color: var(--muted); max-width: 40rem; margin: 0 0 1.25rem; }
+.about-text .big { color: var(--ink); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.2; letter-spacing: -0.03em; font-weight: 500; }
 
 /* ── Kontakt ────────────────────────────────────────────── */
 .contact { text-align: center; position: relative; overflow: hidden; }
@@ -452,10 +489,17 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
   /* Handy wechselt den Bildschirm passend zum Schritt */
   .layer.l2 { animation: swap linear both; animation-timeline: --s2; animation-range: cover 32% cover 42%; }
   .layer.l3 { animation: swap linear both; animation-timeline: --s3; animation-range: cover 32% cover 42%; }
+  .layer.l4 { animation: swap linear both; animation-timeline: --s4; animation-range: cover 32% cover 42%; }
   @keyframes swap { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: none; } }
   .l2 .pipe, .l2 .cable { stroke-dashoffset: 1; animation: draw linear both; animation-timeline: --s2; animation-range: cover 38% cover 58%; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   .l2 .pin { animation: swap linear both; animation-timeline: --s2; animation-range: cover 50% cover 58%; }
+
+  /* Fenster wechselt den Bereich passend zum Schritt */
+  .wl.w2 { animation: swap linear both; animation-timeline: --o2; animation-range: cover 32% cover 42%; }
+  .wl.w3 { animation: swap linear both; animation-timeline: --o3; animation-range: cover 32% cover 42%; }
+  .wl.w4 { animation: swap linear both; animation-timeline: --o4; animation-range: cover 32% cover 42%; }
+  .ocm-story .window { animation: float 9s ease-in-out infinite, turn-in linear both; animation-timeline: auto, --ostory; animation-range: normal, entry 0% entry 100%; }
 
   .step { animation: step-focus linear both; animation-timeline: view(); }
   @keyframes step-focus { 0%, 100% { opacity: 0.25; } 35%, 65% { opacity: 1; } }
@@ -466,5 +510,5 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .w > span { transform: none; }
-  .layer.l2, .layer.l3 { display: none; }
+  .layer.l2, .layer.l3, .layer.l4, .wl.w2, .wl.w3, .wl.w4 { display: none; }
 }
