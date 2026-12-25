@@ -402,6 +402,53 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
 .fit .features { margin-bottom: 1rem; }
 .features.no li::before { content: '×'; color: var(--muted); }
 
+/* ── Luv und Lee: Spielszenen ───────────────────────────── */
+/* Dritte Scroll-Geschichte: Spielfenster rechts, eigene Timelines */
+.luv-story {
+  timeline-scope: --g2, --g3, --g4; view-timeline-name: --gstory;
+  margin-top: clamp(5rem, 12vw, 9rem); padding-top: clamp(4rem, 9vw, 6rem); border-top: 1px solid var(--line);
+}
+.luv-story .project-head p { margin: 0 0 1rem; }
+.step.g2 { view-timeline-name: --g2; }
+.step.g3 { view-timeline-name: --g3; }
+.step.g4 { view-timeline-name: --g4; }
+.win-stack > .gl { grid-area: 1 / 1; }
+.game { position: relative; height: 24em; padding: 1.1em; background: #0B2A36; color: #F6F3EA; display: flex; flex-direction: column; gap: 0.8em; }
+.game p { margin: 0; font-size: 1.5em; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.game small { display: block; font-size: 0.85em; opacity: 0.75; }
+.spots { flex: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 0.6em; }
+.spots li { display: flex; flex-direction: column; min-width: 0; padding: 0.5em; line-height: 1.35; border-radius: 0.7em; background: rgba(246, 243, 234, 0.08); box-shadow: inset 0 0 0 1px rgba(246, 243, 234, 0.16); }
+.spots li.on { box-shadow: inset 0 0 0 2px #E2572B; }
+.spots svg { flex: 1; min-height: 0; width: 100%; margin-bottom: 0.4em; border-radius: 0.4em; background: #1F8F96; }
+.spots path { fill: #C9BCA9; }
+.spots b { font-weight: 600; }
+.dial { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 1.2em; }
+.dial svg { width: 100%; max-height: 18em; }
+.dial b { display: block; font-size: 1.3em; font-weight: 600; line-height: 1.2; margin-bottom: 0.4em; }
+.dial .ring { fill: rgba(4, 22, 30, 0.7); }
+.dial .lake { fill: #1F8F96; }
+.dial .land { fill: #C9BCA9; }
+.dial text { fill: #F6F3EA; font-size: 9px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+.dial .needle { fill: #E2572B; stroke: #F6F3EA; stroke-width: 1; stroke-linejoin: round; transform-origin: 60px 60px; }
+.dial .you { fill: #E2572B; stroke: #F6F3EA; stroke-width: 1.5; }
+.scene { padding: 0; background: linear-gradient(#5E9DB8, #CFE3E2 60%); }
+.scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene .sun { fill: #FFF3D0; }
+.scene .coast { fill: #5C7F70; }
+.scene .sea { fill: #176C78; }
+.scene .foam, .scene .spray { fill: none; stroke: #E8F4F3; stroke-width: 1.5; stroke-linecap: round; opacity: 0.55; }
+.scene .spray { stroke-width: 3; opacity: 0.8; }
+.scene .kite { fill: #E2572B; }
+.scene .line { fill: none; stroke: #F6F3EA; stroke-width: 0.7; }
+.scene .man { fill: none; stroke: #0B2A36; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.scene .head { fill: #0B2A36; }
+.scene .brett { stroke: #E2572B; stroke-width: 3.5; stroke-linecap: round; }
+.scene .arc { fill: none; stroke: #F6F3EA; stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.scene .hud { position: absolute; inset: 0.9em 1.1em auto; display: flex; justify-content: space-between; color: #0B2A36; }
+.scene .hud b { font-size: 2em; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+.scene .hud small { display: inline; font-size: 0.5em; letter-spacing: 0; }
+.scene .chips { position: absolute; inset: auto 1.1em 1.1em; justify-content: center; }
+
 /* ── Grundsätze ─────────────────────────────────────────── */
 .principles { background: var(--surface); }
 .grid { display: grid; gap: 1px; background: var(--line); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); border-radius: 1.5rem; overflow: hidden; }
@@ -501,6 +548,14 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
   .wl.w4 { animation: swap linear both; animation-timeline: --o4; animation-range: cover 32% cover 42%; }
   .ocm-story .window { animation: float 9s ease-in-out infinite, turn-in linear both; animation-timeline: auto, --ostory; animation-range: normal, entry 0% entry 100%; }
 
+  /* Spielfenster wechselt die Szene passend zum Schritt */
+  .gl.g2 { animation: swap linear both; animation-timeline: --g2; animation-range: cover 32% cover 42%; }
+  .gl.g3 { animation: swap linear both; animation-timeline: --g3; animation-range: cover 32% cover 42%; }
+  .gl.g4 { animation: swap linear both; animation-timeline: --g4; animation-range: cover 32% cover 42%; }
+  .g2 .needle { animation: veer linear both; animation-timeline: --g2; animation-range: cover 38% cover 58%; }
+  @keyframes veer { from { transform: rotate(-110deg); } to { transform: none; } }
+  .luv-story .window { animation: float 9s ease-in-out infinite, turn-in linear both; animation-timeline: auto, --gstory; animation-range: normal, entry 0% entry 100%; }
+
   .step { animation: step-focus linear both; animation-timeline: view(); }
   @keyframes step-focus { 0%, 100% { opacity: 0.25; } 35%, 65% { opacity: 1; } }
 }
@@ -510,5 +565,5 @@ h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .w > span { transform: none; }
-  .layer.l2, .layer.l3, .layer.l4, .wl.w2, .wl.w3, .wl.w4 { display: none; }
+  .layer.l2, .layer.l3, .layer.l4, .wl.w2, .wl.w3, .wl.w4, .gl.g2, .gl.g3, .gl.g4 { display: none; }
 }
